@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 import tracemalloc
 
-from codewissen.engine import analyze
+from codewissen.source_index import analyze
 
 print(platform.system(), platform.machine(), platform.python_version())
 print('Modules | Median ms (5 runs) | Peak Python MiB (separate run)')

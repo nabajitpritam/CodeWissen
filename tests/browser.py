@@ -10,7 +10,7 @@ with sync_playwright() as session:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(Path('wissen-report/index.html').resolve().as_uri())
     page.locator('.node.active').wait_for(timeout=3000)
-    page.screenshot(path='docs/studio.png')
+    page.screenshot(path='wissen-report/studio.png')
     for tab in ['Impact','Calls','Coupling','Snapshot','Findings']:
         page.locator('nav button',has_text=tab).click()
         assert page.locator('#view').inner_text()
@@ -22,7 +22,7 @@ with sync_playwright() as session:
     page.keyboard.press('Escape')
     page.locator('#files button',has_text='currency').click()
     page.locator('nav button',has_text='Impact').click()
-    assert 'api → checkout → pricing → currency' in page.locator('#view').inner_text() or 'api → checkout → ledger → currency' in page.locator('#view').inner_text()
+    assert 'bookshop → checkout → pricing → currency' in page.locator('#view').inner_text()
     for width in [390,768,1280]:
         page.set_viewport_size(dict(width=width,height=800))
         page.locator('nav button',has_text='Map').click()

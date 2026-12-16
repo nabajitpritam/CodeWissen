@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .engine import analyze
+from .source_index import analyze
 
 
 def compare(old, new):

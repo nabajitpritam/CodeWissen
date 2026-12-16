@@ -1,6 +1,6 @@
 import discounts
-from currency import cents
+from currency import paise
 
 
-def total(items):
-    return cents(sum(items) * discounts.factor(items))
+def total(prices):
+    return paise(sum(prices) * discounts.factor(prices))

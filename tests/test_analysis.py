@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from codewissen.engine import analyze
-from codewissen.graph import cycles, impact, reverse
+from codewissen.source_index import analyze
+from codewissen.import_graph import cycles, impact, reverse
 from codewissen.__main__ import compare
 
 
@@ -24,9 +24,27 @@ class Suite(unittest.TestCase):
     def test_demo(self):
         r = analyze('demo', 4, [('discounts', 'pricing')])
         self.assertEqual(r['cycles'], [['discounts','pricing']])
-        self.assertCountEqual([f['code'] for f in r['findings']],
-                              ['BRANCH','DEAD','COPY','UNUSED?','BOUNDARY'])
-        self.assertEqual(r['modules']['checkout']['symbols'][0]['complexity'], 6)
+        self.assertEqual([f['code'] for f in r['findings']], ['BOUNDARY'])
+        self.assertEqual(r['findings'][0]['module'], 'discounts')
+
+    def test_rule_examples(self):
+        body = "    x = 1\n    if a and b: return a\n    return b\n    print(b)\n"
+        self.put('one', 'def first(a, b):\n' + body)
+        self.put('two', 'def second(a, b):\n' + body)
+        result = analyze(self.root, limit=2)
+        self.assertCountEqual([f['code'] for f in result['findings']],
+                              ['BRANCH', 'DEAD', 'UNUSED?'] * 2 + ['COPY'])
+        self.assertEqual(result['modules']['one']['symbols'][0]['complexity'], 3)
+
+    def test_bookshop(self):
+        cmd = [sys.executable, 'demo/bookshop.py']
+        for items, price in [('atlas journal journal', '629.55'), ('novel', '299.95'),
+                             ('novel journal journal', '494.96')]:
+            run = subprocess.run(cmd + items.split(), capture_output=True, text=True, check=True)
+            self.assertIn('INR ' + price, run.stdout)
+        run = subprocess.run(cmd + ['atlas', 'atlas'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn('Only 1', run.stderr)
 
     def test_relative(self):
         self.put('p/__init__','')

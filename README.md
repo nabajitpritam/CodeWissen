@@ -6,9 +6,11 @@ CodeWissen reads a source directory and builds an offline map of its imports. Pi
 
 ## Try the example
 
-From the repository root, run `python -m codewissen demo --limit 4 --forbid discounts:pricing` with Python 3.11 or newer. There are no runtime packages to install.
+The example is a small bookshop. Try `python demo/bookshop.py atlas journal journal`. The basket costs INR 629.55 after the three-item discount. Ordering two atlases fails because there is only one in stock.
 
-Open `wissen-report/index.html` and select **currency → Impact**. The example shows how an edit to currency can reach the API through checkout. Under **Findings**, open the boundary warning for discounts. Moving the quote function out of discounts and removing its pricing import breaks the cycle. Run the scan again to check.
+To inspect the shop, run `python -m codewissen demo --limit 4 --forbid discounts:pricing` with Python 3.11 or newer. There are no runtime packages to install.
+
+Open `wissen-report/index.html` and select **currency → Impact**. The example shows how an edit to currency can reach the bookshop command through pricing and checkout. Under **Findings**, open the boundary warning for discounts. The preview function in discounts calls pricing, which already imports discounts. Move `quote` into pricing, change its body to `return total(prices)` and remove the pricing import from discounts. Run the scan again to check.
 
 ## Scan a project
 

@@ -46,7 +46,7 @@ const {
 } = nodes;
 files.click('currency');
 tabs.click('Impact');
-assert.match(view.text, /api → checkout → (ledger|pricing) → currency/);
+assert.match(view.text, /bookshop → checkout → pricing → currency/);
 tabs.click('Findings');
 view.click('BOUNDARY');
 assert.match(detail.text, /discounts.py/);

@@ -4,7 +4,7 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
-from .graph import cycles, reverse
+from .import_graph import cycles, reverse
 
 FUNCTION = (ast.FunctionDef, ast.AsyncFunctionDef)
 SKIP = {'venv', '__pycache__', 'build', 'dist', 'node_modules', 'site-packages'}
