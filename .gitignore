@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+wissen-report/
+review/
+before/
+after/
+.env

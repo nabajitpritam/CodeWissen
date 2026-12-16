@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+    <title>CodeWissen • Repository explorer</title>
+    <style>STUDIO_CSS</style>
+</head>
+<body>
+    <header>
+        <span class="logo" aria-hidden="true">〈W〉</span>
+        <strong>CodeWissen</strong>
+        <small> / &nbsp; Repository explorer</small>
+        <span class="push mint">● &nbsp;Offline snapshot</span>
+    </header>
+    <main>
+        <aside aria-label="Module browser">
+            <input id="search" placeholder="Search symbols  /" aria-label="Search modules or symbols">
+            <h3 id="count"></h3>
+            <div id="files"></div>
+            <div id="groups"></div>
+        </aside>
+        <section>
+            <nav id="tabs" aria-label="Views"></nav>
+            <div id="view"></div>
+        </section>
+        <aside id="detail" aria-label="Module inspector" aria-live="polite"></aside>
+    </main>
+    <footer id="status"></footer>
+    <script type="application/json" id="data">REPORT_DATA</script>
+    <script>STUDIO_JS</script>
+</body>
+</html>
